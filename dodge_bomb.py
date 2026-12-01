@@ -42,10 +42,8 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
         pg.draw.circle(bb_img, (255, 0, 0), (10 * r, 10 * r), 10 * r)
         bb_img.set_colorkey((0, 0, 0))
         bb_imgs.append(bb_img)
-
-    bb_accs = [a for a in range(1, 11)]
-
-    return bb_imgs, bb_accs
+    bb_accs = [a for a in range(1, 11)]  # Issue-1を修正
+    return bb_imgs, bb_accs  # Issue-1を修正
 
 
 def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
