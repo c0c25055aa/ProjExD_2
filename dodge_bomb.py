@@ -74,6 +74,28 @@ def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
     return kk_dict
 
 
+# 演習4
+def calc_orientation(
+    org: pg.Rect, dst: pg.Rect, current_xy: tuple[float, float]
+) -> tuple[float, float]:
+    """
+    引数：org(爆弾rect), dst(こうかとんrect), current_xy(現在の速度)
+    戻り値：tuple(爆弾の速度)
+    補足：爆弾はこうかとんに向かって移動する
+    """
+    dx = dst.centerx - org.centerx
+    dy = dst.centery - org.centery
+    dist = (dx**2 + dy**2) ** 0.5
+
+    if dist < 300:
+        return current_xy
+
+    speed = (current_xy[0] ** 2 + current_xy[1] ** 2) ** 0.5
+    vx = dx / dist * speed
+    vy = dy / dist * speed
+    return vx, vy
+
+
 # 演習1
 def gameover(screen: pg.Surface) -> None:
     """
@@ -155,11 +177,17 @@ def main():
         kk_img = kk_imgs[sum_mv[0], sum_mv[1]]
 
         # 演習2
-        avx = vx * bb_accs[min(tmr // 500, 9)]
-        avy = vy * bb_accs[min(tmr // 500, 9)]
-        bb_img = bb_imgs[min(tmr // 500, 9)]
+        bb_img = bb_imgs[min(tmr // 500, 9)]  # 演習4
         bb_rct.width = bb_img.get_rect().width
         bb_rct.height = bb_img.get_rect().height
+
+        # 演習4
+        vx, vy = calc_orientation(bb_rct, kk_rct, (vx, vy))
+
+        # 演習2
+        avx = vx * bb_accs[min(tmr // 500, 9)]
+        avy = vy * bb_accs[min(tmr // 500, 9)]
+
         # 練習3
         bb_rct.move_ip(avx, avy)
         x, y = check_bound(bb_rct)
