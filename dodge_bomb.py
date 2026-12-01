@@ -15,6 +15,20 @@ DELTA = {
 }
 
 
+def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
+    """
+    引数：こうかとんrect or 爆弾rect
+    戻り値：tuple(横座標判定, 縦座標判定)
+    補足：画面内ならTrue、画面外ならFalse
+    """
+    x, y = True, True
+    if rct.left < 0 or WIDTH < rct.right:  # 横座標のはみ出し判定
+        x = False
+    if rct.top < 0 or HEIGHT < rct.bottom:  # 縦座標のはみ出し判定
+        y = False
+    return x, y
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -29,6 +43,9 @@ def main():
     bb_rct.centerx = random.randint(0, WIDTH)  # 練習2(爆弾の初期x座標)
     bb_rct.centery = random.randint(0, HEIGHT)  # 練習2(爆弾の初期y座標)
     clock = pg.time.Clock()
+    # 練習2
+    vx = +5
+    vy = +5
     tmr = 0
     while True:
         for event in pg.event.get():
@@ -43,11 +60,17 @@ def main():
                 sum_mv[0] += value[0]
                 sum_mv[1] += value[1]
         kk_rct.move_ip(sum_mv)
+        # 練習3
+        if check_bound(kk_rct) != (True, True):
+            kk_rct.move_ip(-sum_mv[0], -sum_mv[1])
 
-        # 練習2
-        vx = +5
-        vy = +5
+        # 練習3
         bb_rct.move_ip(vx, vy)
+        x, y = check_bound(bb_rct)
+        if not x:
+            vx *= -1
+        if not y:
+            vy *= -1
 
         screen.blit(kk_img, kk_rct)
         screen.blit(bb_img, bb_rct)  # 練習2
