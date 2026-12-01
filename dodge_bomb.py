@@ -1,6 +1,7 @@
 import os
 import random
 import sys
+import time
 import pygame as pg
 
 WIDTH, HEIGHT = 1100, 650
@@ -29,6 +30,38 @@ def check_bound(rct: pg.Rect) -> tuple[bool, bool]:
     return x, y
 
 
+# 演習1
+def gameover(screen: pg.Surface) -> None:
+    """
+    引数：mainのscreen
+    戻り値：なし
+    """
+    # 背景の設定
+    bg_img = pg.Surface((WIDTH, HEIGHT))
+    pg.draw.rect(bg_img, (0, 0, 0), pg.Rect(0, 0, WIDTH, HEIGHT))
+    bg_img.set_alpha(200)
+
+    # テキストの設定
+    font = pg.font.Font(None, 80)
+    txt = font.render("Game Over", True, (255, 255, 255))
+    txt_rct = txt.get_rect()
+    txt_rct.center = int(WIDTH / 2), int(HEIGHT / 2)
+    bg_img.blit(txt, txt_rct)
+
+    # こうかとんの設定
+    kk_img = pg.image.load("fig/8.png")
+    kk_left_rect = kk_img.get_rect()
+    kk_left_rect.center = int(WIDTH / 2 - 200), int(HEIGHT / 2)
+    kk_right_rect = kk_img.get_rect()
+    kk_right_rect.center = int(WIDTH / 2 + 200), int(HEIGHT / 2)
+    bg_img.blit(kk_img, kk_left_rect)
+    bg_img.blit(kk_img, kk_right_rect)
+
+    screen.blit(bg_img, [0, 0])
+    pg.display.update()
+    time.sleep(5)
+
+
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -55,7 +88,7 @@ def main():
         # 練習4
         if kk_rct.colliderect(bb_rct):
             print("ゲームオーバー")
-            return  # gameover
+            return gameover(screen)
 
         screen.blit(bg_img, [0, 0])
 
